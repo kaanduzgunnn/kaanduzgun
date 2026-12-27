@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaan Düzgün | İnşaat Mühendisliği Öğrencisi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans (corporate engineering) & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
+                    },
+                    colors: {
+                        darkbg: '#0b1120',
+                        darkcard: '#131c31',
+                        darkborder: '#1e293b',
+                        lightbg: '#f8fafc',
+                        lightcard: '#ffffff',
+                        lightborder: '#cbd5e1',
+                        navyaccent: '#3b82f6',
+                        navyhover: '#2563eb',
+                        navydeep: '#1e3a8a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        /* Print styles for CV modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #cv-modal-content, #cv-modal-content * {
+                visibility: visible;
+            }
+            #cv-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-lightbg text-slate-900 dark:bg-darkbg dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-lightbg/85 dark:bg-darkbg/85 border-b border-lightborder dark:border-darkborder transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand / Name -->
+            <a href="#hero" class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-1">
+                <span>Kaan</span>
+                <span class="text-navydeep dark:text-navyaccent">Düzgün</span>
+            </a>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Hamburger Menu Button -->
+                <button id="menu-btn" aria-label="Menü" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-darkcard border border-transparent hover:border-lightborder dark:hover:border-darkborder transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Theme Toggle (Sun / Moon) -->
+                <button id="theme-toggle" aria-label="Tema Değiştir" class="p-2 rounded-lg text-slate-700 dark:text-slate-200 bg-white dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-navyaccent dark:hover:border-navyaccent transition-all">
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="sun-icon" class="w-4 h-4 hidden dark:block text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="moon-icon" class="w-4 h-4 block dark:hidden text-navydeep" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Language Switcher Pill (TR | EN) -->
+                <div class="flex items-center p-0.5 rounded-lg bg-white dark:bg-darkcard border border-lightborder dark:border-darkborder text-xs font-semibold">
+                    <button id="lang-tr" class="px-2.5 py-1 rounded-md bg-navyhover text-white transition-all">TR</button>
+                    <button id="lang-en" class="px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-out Navigation Drawer -->
+    <div id="drawer-overlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+    <nav id="drawer-menu" class="fixed top-0 right-0 z-50 h-full w-64 bg-lightcard dark:bg-darkcard border-l border-lightborder dark:border-darkborder shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col p-6">
+        <div class="flex items-center justify-between mb-8">
+            <span class="font-mono text-xs text-navydeep dark:text-navyaccent uppercase tracking-widest" data-i18n="navMenuTitle">Menü</span>
+            <button id="close-menu-btn" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="flex flex-col gap-3 text-base font-medium">
+            <a href="#hero" class="drawer-link py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg hover:text-navydeep dark:hover:text-navyaccent transition-colors" data-i18n="navHome">Ana Sayfa</a>
+            <a href="#about" class="drawer-link py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg hover:text-navydeep dark:hover:text-navyaccent transition-colors" data-i18n="navAbout">Hakkımda</a>
+            <a href="#projects" class="drawer-link py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg hover:text-navydeep dark:hover:text-navyaccent transition-colors" data-i18n="navProjects">Çalışmalar</a>
+            <a href="#skills" class="drawer-link py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-darkbg hover:text-navydeep dark:hover:text-navyaccent transition-colors" data-i18n="navSkills">Akademik Odak</a>
+        </div>
+        <div class="mt-auto pt-6 border-t border-lightborder dark:border-darkborder text-xs text-slate-500 font-mono">
+            Denizli, Türkiye
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center text-center px-4 py-12 sm:py-16">
+            <!-- Circular Avatar Container (Click or hover hint to replace photo) -->
+            <div class="relative group mb-8">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1 bg-gradient-to-b from-navyaccent/50 via-darkborder to-darkborder shadow-2xl overflow-hidden">
+                    <div id="avatar-wrapper" class="w-full h-full rounded-full overflow-hidden bg-slate-200 dark:bg-[#162036] flex items-center justify-center relative">
+                        <!-- Clean SVG Initials Placeholder (replace with <img> if desired) -->
+                        <svg id="avatar-svg" class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="200" height="200" fill="#131c31"/>
+                            <circle cx="100" cy="100" r="95" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/>
+                            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#60a5fa" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="60" letter-spacing="-1">KD</text>
+                        </svg>
+                        <img id="avatar-img" src="" alt="Kaan Düzgün" class="w-full h-full object-cover hidden">
+                    </div>
+                </div>
+                <!-- Hidden File Input to test custom profile photo -->
+                <label for="photo-upload" title="Fotoğraf Değiştir" class="absolute bottom-2 right-2 p-2 rounded-full bg-navyhover text-white shadow-lg cursor-pointer opacity-90 hover:opacity-100 hover:scale-105 transition-all border border-blue-400/30">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <input type="file" id="photo-upload" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <!-- Role Label -->
+            <p class="font-mono text-xs sm:text-sm tracking-wide mb-3">
+                <span class="text-slate-500">//</span>
+                <span class="text-navydeep dark:text-blue-400 ml-1" data-i18n="heroRole">İnşaat Mühendisliği Öğrencisi // Pamukkale Üniversitesi</span>
+            </p>
+
+            <!-- Large Bold Heading -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-5">
+                Kaan Düzgün
+            </h1>
+
+            <!-- Clean, Structured Professional Tagline -->
+            <p class="font-sans font-normal text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed mb-7" data-i18n="heroTagline">
+                Teoride öğreniyor, analizle geliştiriyor, geleceğin yapılarına hazırlanıyorum.
+            </p>
+
+            <!-- Short Navy Divider -->
+            <div class="w-12 h-0.5 bg-navydeep dark:bg-navyaccent rounded-full mb-8"></div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#projects" class="px-6 py-3 rounded-lg bg-navyhover hover:bg-blue-700 text-white font-medium text-sm sm:text-base shadow-lg shadow-blue-900/20 transition-all transform hover:-translate-y-0.5" data-i18n="btnViewProjects">
+                    Projeleri Gör
+                </a>
+                <a href="#about" class="px-6 py-3 rounded-lg bg-transparent border border-lightborder dark:border-darkborder hover:border-navydeep dark:hover:border-navyaccent text-slate-800 dark:text-slate-200 font-medium text-sm sm:text-base transition-all transform hover:-translate-y-0.5" data-i18n="btnAbout">
+                    Hakkımda
+                </a>
+            </div>
+        </section>
+
+        <!-- About / Education Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-lightborder dark:border-darkborder">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="font-mono text-navydeep dark:text-navyaccent text-sm">01.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="aboutTitle">Hakkımda & Eğitim</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Bio Text -->
+                <div class="md:col-span-2 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-6 sm:p-8 shadow-sm">
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="aboutP1">
+                        Denizli'de yaşayan ve Pamukkale Üniversitesi (PAÜ) Mühendislik Fakültesi'nde İnşaat Mühendisliği lisans eğitimime devam eden bir öğrenciyim. Akademik sürecimde yapı mekaniği temellerini güçlü tutmaya, analitik problem çözme becerisi kazanmaya ve disiplinli çalışmaya odaklanıyorum.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="aboutP2">
+                        Derslerdeki teorik bilgiyi teknik yazılımlar, veri analizi ve öğrenci kulübü çalışmalarıyla destekliyorum. Eş zamanlı olarak yabancı dil seviyemi ve mühendislik iletişim becerilerimi geliştirerek profesyonel hayata sağlam bir temel oluşturmayı hedefliyorum.
+                    </p>
+                </div>
+
+                <!-- Education Highlights Card -->
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-6 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-mono text-xs text-navydeep dark:text-navyaccent uppercase tracking-wider mb-1" data-i18n="eduLabel">Üniversite</p>
+                            <p class="font-semibold text-sm sm:text-base">Pamukkale Üniversitesi</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="eduDept">Mühendislik Fakültesi • İnşaat Mühendisliği</p>
+                        </div>
+                        <div class="h-px bg-lightborder dark:bg-darkborder"></div>
+                        <div>
+                            <p class="font-mono text-xs text-navydeep dark:text-navyaccent uppercase tracking-wider mb-1" data-i18n="gpaLabel">Genel Not Ortalaması</p>
+                            <p class="font-bold text-2xl text-slate-900 dark:text-white">3.28 <span class="text-xs font-normal text-slate-500">/ 4.00</span></p>
+                        </div>
+                        <div class="h-px bg-lightborder dark:bg-darkborder"></div>
+                        <div>
+                            <p class="font-mono text-xs text-navydeep dark:text-navyaccent uppercase tracking-wider mb-1" data-i18n="locLabel">Konum</p>
+                            <p class="text-sm font-medium">Denizli, Türkiye</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="locDesc">Lisans Öğrencisi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-lightborder dark:border-darkborder">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="font-mono text-navydeep dark:text-navyaccent text-sm">02.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="projectsTitle">Akademik Çalışmalar & Projeler</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <article class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-6 flex flex-col hover:border-navyaccent/70 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-2.5 rounded-lg bg-blue-500/10 text-navydeep dark:text-navyaccent">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-xs text-slate-500" data-i18n="statusResearch">Araştırma</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-navydeep dark:group-hover:text-navyaccent transition-colors" data-i18n="proj1Title">Beton Kano Takımı Çalışmaları</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-grow" data-i18n="proj1Desc">
+                        Öğrenci yarışması kapsamında hafif agrega oranları, gövde geometrisi ve temel yüzerlik dengesi üzerine yürütülen araştırma ve planlama süreci.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300" data-i18n="tagTeamwork">Ekip Çalışması</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300" data-i18n="tagPlanning">Planlama</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-6 flex flex-col hover:border-navyaccent/70 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-2.5 rounded-lg bg-blue-500/10 text-navydeep dark:text-navyaccent">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-xs text-slate-500" data-i18n="statusAcademic">Akademik</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-navydeep dark:group-hover:text-navyaccent transition-colors" data-i18n="proj2Title">Yapı Mekaniği & Mukavemet Uygulamaları</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-grow" data-i18n="proj2Desc">
+                        Kesit tesirleri, gerilme-şekil değiştirme analizleri ve taşıyıcı sistem davranışının ders kapsamında teorik olarak incelenmesi ve çözülmesi.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300" data-i18n="tagStrength">Mukavemet</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300" data-i18n="tagAnalysis">Analiz</span>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-6 flex flex-col hover:border-navyaccent/70 transition-all group sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="p-2.5 rounded-lg bg-blue-500/10 text-navydeep dark:text-navyaccent">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="font-mono text-xs text-slate-500" data-i18n="statusCourse">Ders İçi</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-navydeep dark:group-hover:text-navyaccent transition-colors" data-i18n="proj3Title">Olasılık ve İstatistik Veri Analizleri</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-grow" data-i18n="proj3Desc">
+                        Malzeme boyutları ve kalite kontrol senaryoları üzerinden normal dağılım, standart sapma ve olasılık hesaplamaları uygulamaları.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300" data-i18n="tagStats">İstatistik</span>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-darkbg border border-lightborder dark:border-darkborder text-slate-600 dark:text-slate-300">Z-Skoru</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills / Academic Focus Section -->
+        <section id="skills" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-lightborder dark:border-darkborder">
+            <div class="flex items-center gap-3 mb-10">
+                <span class="font-mono text-navydeep dark:text-navyaccent text-sm">03.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="skillsTitle">Akademik Odak Alanları</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">01</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus1Title">Mukavemet</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus1Desc">Gerilme, şekil değiştirme ve kesit analizi</p>
+                </div>
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">02</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus2Title">Dinamik</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus2Desc">Hareket, kuvvet ve sistem kinematiği</p>
+                </div>
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">03</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus3Title">Diferansiyel Denklemler</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus3Desc">Mühendislik problemlerinin modellenmesi</p>
+                </div>
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">04</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus4Title">Doğrusal Cebir</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus4Desc">Matrisler, vektörler ve denklem sistemleri</p>
+                </div>
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">05</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus5Title">Olasılık ve İstatistik</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus5Desc">Normal dağılım, güven aralıkları ve veri</p>
+                </div>
+                <div class="bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder rounded-xl p-5 hover:border-navyaccent/60 transition-colors">
+                    <p class="font-mono text-xs text-navydeep dark:text-navyaccent mb-2">06</p>
+                    <h3 class="font-semibold text-base mb-1" data-i18n="focus6Title">AutoCAD & Teknik Çizim</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="focus6Desc">2B proje okuma ve çizim (Geliştiriliyor)</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-lightborder dark:border-darkborder py-10 px-4 text-center">
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-2" data-i18n="contactPending">
+            İletişim bilgileri yakında eklenecektir.
+        </p>
+        <p class="text-xs font-mono text-slate-500">
+            © 2026 Kaan Düzgün. <span data-i18n="footerRights">Tüm hakları saklıdır.</span>
+        </p>
+    </footer>
+
+    <!-- JavaScript for Theme, Language, Drawer & Avatar Upload -->
+    <script>
+        // Translations Dictionary (TR / EN)
+        const translations = {
+            tr: {
+                navMenuTitle: "Menü",
+                navHome: "Ana Sayfa",
+                navAbout: "Hakkımda",
+                navProjects: "Çalışmalar",
+                navSkills: "Akademik Odak",
+                heroRole: "İnşaat Mühendisliği Öğrencisi // Pamukkale Üniversitesi",
+                heroTagline: "Teoride öğreniyor, analizle geliştiriyor, geleceğin yapılarına hazırlanıyorum.",
+                btnViewProjects: "Projeleri Gör",
+                btnAbout: "Hakkımda",
+                aboutTitle: "Hakkımda & Eğitim",
+                aboutP1: "Denizli'de yaşayan ve Pamukkale Üniversitesi (PAÜ) Mühendislik Fakültesi'nde İnşaat Mühendisliği lisans eğitimime devam eden bir öğrenciyim. Akademik sürecimde yapı mekaniği temellerini güçlü tutmaya, analitik problem çözme becerisi kazanmaya ve disiplinli çalışmaya odaklanıyorum.",
+                aboutP2: "Derslerdeki teorik bilgiyi teknik yazılımlar, veri analizi ve öğrenci kulübü çalışmalarıyla destekliyorum. Eş zamanlı olarak yabancı dil seviyemi ve mühendislik iletişim becerilerimi geliştirerek profesyonel hayata sağlam bir temel oluşturmayı hedefliyorum.",
+                eduLabel: "Üniversite",
+                eduDept: "Mühendislik Fakültesi • İnşaat Mühendisliği",
+                gpaLabel: "Genel Not Ortalaması",
+                locLabel: "Konum",
+                locDesc: "Lisans Öğrencisi",
+                projectsTitle: "Akademik Çalışmalar & Projeler",
+                statusResearch: "Araştırma",
+                statusAcademic: "Akademik",
+                statusCourse: "Ders İçi",
+                proj1Title: "Beton Kano Takımı Çalışmaları",
+                proj1Desc: "Öğrenci yarışması kapsamında hafif agrega oranları, gövde geometrisi ve temel yüzerlik dengesi üzerine yürütülen araştırma ve planlama süreci.",
+                proj2Title: "Yapı Mekaniği & Mukavemet Uygulamaları",
+                proj2Desc: "Kesit tesirleri, gerilme-şekil değiştirme analizleri ve taşıyıcı sistem davranışının ders kapsamında teorik olarak incelenmesi ve çözülmesi.",
+                proj3Title: "Olasılık ve İstatistik Veri Analizleri",
+                proj3Desc: "Malzeme boyutları ve kalite kontrol senaryoları üzerinden normal dağılım, standart sapma ve olasılık hesaplamaları uygulamaları.",
+                tagTeamwork: "Ekip Çalışması",
+                tagPlanning: "Planlama",
+                tagStrength: "Mukavemet",
+                tagAnalysis: "Analiz",
+                tagStats: "İstatistik",
+                skillsTitle: "Akademik Odak Alanları",
+                focus1Title: "Mukavemet",
+                focus1Desc: "Gerilme, şekil değiştirme ve kesit analizi",
+                focus2Title: "Dinamik",
+                focus2Desc: "Hareket, kuvvet ve sistem kinematiği",
+                focus3Title: "Diferansiyel Denklemler",
+                focus3Desc: "Mühendislik problemlerinin modellenmesi",
+                focus4Title: "Doğrusal Cebir",
+                focus4Desc: "Matrisler, vektörler ve denklem sistemleri",
+                focus5Title: "Olasılık ve İstatistik",
+                focus5Desc: "Normal dağılım, güven aralıkları ve veri",
+                focus6Title: "AutoCAD & Teknik Çizim",
+                focus6Desc: "2B proje okuma ve çizim (Geliştiriliyor)",
+                contactPending: "İletişim bilgileri yakında eklenecektir.",
+                footerRights: "Tüm hakları saklıdır."
+            },
+            en: {
+                navMenuTitle: "Menu",
+                navHome: "Home",
+                navAbout: "About",
+                navProjects: "Studies",
+                navSkills: "Academic Focus",
+                heroRole: "Civil Engineering Student // Pamukkale University",
+                heroTagline: "Learning in theory, refining through analysis, preparing for future structures.",
+                btnViewProjects: "View Projects",
+                btnAbout: "About",
+                aboutTitle: "About & Education",
+                aboutP1: "I am a Civil Engineering undergraduate student based in Denizli, studying at the Faculty of Engineering, Pamukkale University (PAU). In my academic journey, I focus on building strong structural mechanics fundamentals, analytical problem-solving skills, and consistent discipline.",
+                aboutP2: "I support theoretical coursework with technical software, data analysis, and student team initiatives. Alongside my core studies, I am actively improving my English proficiency and engineering communication skills to build a solid foundation for my career.",
+                eduLabel: "University",
+                eduDept: "Faculty of Engineering • Civil Engineering",
+                gpaLabel: "GPA",
+                locLabel: "Location",
+                locDesc: "Undergraduate Student",
+                projectsTitle: "Academic Studies & Projects",
+                statusResearch: "Research",
+                statusAcademic: "Academic",
+                statusCourse: "Coursework",
+                proj1Title: "Concrete Canoe Team Studies",
+                proj1Desc: "Research and planning phase focusing on lightweight aggregate ratios, hull geometry, and basic buoyancy balance for a student engineering competition.",
+                proj2Title: "Structural Mechanics & Strength Studies",
+                proj2Desc: "Theoretical analysis and problem-solving covering internal forces, stress-strain relationships, and fundamental structural behavior.",
+                proj3Title: "Probability & Statistics Data Analysis",
+                proj3Desc: "Applied coursework involving normal distributions, standard deviation, and probability calculations on material dimension and quality scenarios.",
+                tagTeamwork: "Teamwork",
+                tagPlanning: "Planning",
+                tagStrength: "Strength of Mat.",
+                tagAnalysis: "Analysis",
+                tagStats: "Statistics",
+                skillsTitle: "Academic Focus Areas",
+                focus1Title: "Strength of Materials",
+                focus1Desc: "Stress, strain, and cross-section analysis",
+                focus2Title: "Dynamics",
+                focus2Desc: "Motion, force, and system kinematics",
+                focus3Title: "Differential Equations",
+                focus3Desc: "Mathematical modeling of engineering systems",
+                focus4Title: "Linear Algebra",
+                focus4Desc: "Matrices, vectors, and linear systems",
+                focus5Title: "Probability & Statistics",
+                focus5Desc: "Normal distributions, intervals, and data",
+                focus6Title: "AutoCAD & Technical Drawing",
+                focus6Desc: "2D plan reading and drafting (In progress)",
+                contactPending: "Contact details will be added soon.",
+                footerRights: "All rights reserved."
+            }
+        };
+
+        // Language Switcher Logic
+        const langTrBtn = document.getElementById('lang-tr');
+        const langEnBtn = document.getElementById('lang-en');
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            if (lang === 'tr') {
+                langTrBtn.className = "px-2.5 py-1 rounded-md bg-navyhover text-white transition-all";
+                langEnBtn.className = "px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all";
+            } else {
+                langEnBtn.className = "px-2.5 py-1 rounded-md bg-navyhover text-white transition-all";
+                langTrBtn.className = "px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all";
+            }
+        }
+
+        langTrBtn.addEventListener('click', () => setLanguage('tr'));
+        langEnBtn.addEventListener('click', () => setLanguage('en'));
+
+        // Dark / Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Mobile Drawer Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const drawerMenu = document.getElementById('drawer-menu');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+
+        function openDrawer() {
+            drawerOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                drawerOverlay.classList.remove('opacity-0');
+                drawerMenu.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            drawerOverlay.classList.add('opacity-0');
+            drawerMenu.classList.add('translate-x-full');
+            setTimeout(() => {
+                drawerOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        menuBtn.addEventListener('click', openDrawer);
+        closeMenuBtn.addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', closeDrawer);
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', closeDrawer);
+        });
+
+        // Profile Photo Upload Preview
+        const photoUpload = document.getElementById('photo-upload');
+        const avatarImg = document.getElementById('avatar-img');
+        const avatarSvg = document.getElementById('avatar-svg');
+
+        photoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    avatarImg.src = event.target.result;
+                    avatarImg.classList.remove('hidden');
+                    avatarSvg.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
